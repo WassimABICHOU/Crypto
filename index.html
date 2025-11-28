@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Cryptographie expliquée Simplement</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Cryptographie Moderne : Le Secret expliqué Simplement</h1>
+        <p>C'est l'art de rendre les messages secrets pour protéger vos informations sur internet, comme vos emails ou vos achats.</p>
+    </header>
+
+    <main>
+        
+        <section class="crypto-section keys-section">
+            <h2>🔑 Les Clés (Publique & Privée)</h2>
+            <p>Imaginez que vous avez deux outils spéciaux. C'est le cœur de la sécurité sur le web.</p>
+            
+            <div class="keys-analogy">
+                <div class="analogy-text">
+                    <p>La Clé Publique est comme une Boîte de Recettes Verrouillée : tout le monde peut y mettre une recette, mais une fois dedans, elle est scellée.</p>
+                    <p>La Clé Privée est la seule clé secrète qui peut ouvrir cette boîte. Elle ne quitte jamais votre cuisine !</p>
+                </div>
+            </div>
+
+            <button onclick="genererCle()">Générer mes Clés Secrètes</button>
+            <div id="cles-output" class="output-box">
+                <p>Clé Publique (À distribuer) : <span id="clePublique">...</span></p>
+                <p>Clé Privée (À garder secrète) : <span id="clePrivee">...</span></p>
+            </div>
+        </section>
+
+        <section class="crypto-section usage-section">
+            <h2>🧱 Schéma et Usage (Le Rôle des Clés)</h2>
+                            <div class="analogy-image">
+                    <img src="schema.jpg" alt="Schéma expliquant la clé publique (cadenas) et la clé privée (clé dorée) avec une boîte de recettes et une grand-mère.">
+                </div>
+            <p>Une fois les clés créées, la cryptographie définit comment elles sont structurées et ce qu'elles ont le droit de faire :</p>
+            <div class="output-box usage-detail">
+                <p>Schéma : RSA-4096 (C'est le format mathématique complexe des clés)</p>
+                <p>Usage : Chiffrement, Signature Numérique (Les actions autorisées)</p>
+            </div>
+        </section>
+
+        <section class="crypto-section hash-section">
+            <h2>🛡️ Mot de Passe, Hachage et Salage</h2>
+            <p>Pour vos comptes, on ne stocke jamais votre mot de passe ! On le transforme grâce à deux étapes, comme une recette secrète :</p>
+            
+            <div class="hash-analogy">
+                <div class="analogy-text">
+                    <p>Votre Mot de Passe est votre Ingrédient Secret. On lui ajoute une pincée de "Sel" unique (le Salage) et on le passe dans la Moulinette Magique (le Hachage).</p>
+                    <p>Le résultat est un mélange unique et imprévisible que même nous ne pouvons pas remonter à l'ingrédient de départ. C'est ça qui est enregistré !</p>
+                </div>
+                <div class="analogy-image">
+                    <img src="hashage.jpg" alt="Schéma expliquant le hachage et le salage avec un enfant, une moulinette et des bonbons.">
+                </div>
+            </div>
+
+            <label for="motDePasse">Votre Mot de Passe (essayez '123456') :</label>
+            <input type="text" id="motDePasse" placeholder="Entrez un mot de passe">
+            <button onclick="calculerHash()">Calculer le Hash avec Salage</button>
+            <div id="hash-output" class="output-box">
+                <p>Salage utilisé : <span id="salageValue">...</span></p>
+                <p>Résultat Hash + Salage : <span id="hashResult">...</span></p>
+            </div>
+        </section>
+
+        <section class="crypto-section danger-zone">
+            <h2>🚨 Rainbow Table (Le Dictionnaire des Pirates)</h2>
+            <p>La Rainbow Table est un énorme dictionnaire de hachages pré-calculés. Elle permet aux pirates de retrouver très vite les mots de passe les plus simples en cherchant la correspondance.</p>
+            <p class="warning-text">C'est pourquoi le Salage est indispensable : il change le Hash et rend ce dictionnaire obsolète !</p>
+            
+            <h3>Exemples (sans Salage) :</h3>
+            <table class="rainbow-table-data">
+                <thead>
+                    <tr>
+                        <th>HASH (Volé)</th>
+                        <th>MOT DE PASSE (Retrouvé)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>e10adc3949ba59abbe56e057f20f883e</td><td>123456</td></tr>
+                    <tr><td>5f4dcc3b5aa765d61d8327deb882cf99</td><td>password</td></tr>
+                    <tr><td>f346b0a1d8213271c0800d235c5c179c</td><td>123456789</td></tr>
+                    <tr><td>73f8e58a74e54884177b21239c09c916</td><td>azerty</td></tr>
+                    <tr><td>b688c2f1f4e047f07802874136611589</td><td>qwerty</td></tr>
+                    <tr><td>5d41402abc4b2a76b9719d911017c592</td><td>MotDePasse</td></tr>
+                    <tr><td>b4c10708f33d7b81c2f15f5733e144a1</td><td>111111</td></tr>
+                    <tr><td>5398d3d994e63d4d4206c8022b7a0d1b</td><td>iloveyou</td></tr>
+                    <tr><td>71b563c65e065538e55e378a5e8e352d</td><td>dragon</td></tr>
+                    <tr><td>21232f297a57a5a743894a0e4a801fc3</td><td>admin</td></tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section class="crypto-section certificate-section">
+            <h2>📜 Le Certificat (Carte d'Identité du Site)</h2>
+                                        <div class="analogy-image">
+                    <img src="certificat.jpg">
+                </div>
+            <p>Imaginez le Certificat comme la carte d'identité officielle d'un site web, mais avec des super pouvoirs. Quand vous visitez un site sécurisé (avec le petit cadenas 🔒), votre navigateur vérifie ce certificat.</p>
+            
+            <p>Voici ce qu'il contient et pourquoi c'est crucial :</p>
+            <ul>
+                <li>Qui est le site ? Il contient le nom du site (ex: "MaBanqueEnLigne.com") et sa Clé Publique.</li>
+                <li>Qui le garantit ? Il est signé par une "Autorité de Certification" (comme une mairie numérique) qui atteste que le site est bien celui qu'il prétend être.</li>
+                <li>Est-il à jour ? Il a une date de validité. S'il est périmé, votre navigateur vous alertera.</li>
+            </ul>
+            <p>Ce certificat est là pour vous protéger des faux sites ("hameçonnage") qui essaieraient de se faire passer pour votre banque ou un magasin en ligne. Grâce au certificat, vous savez que vous échangez des informations avec le VRAI site et que personne n'écoute votre conversation.</p>
+
+            <div class="output-box">
+                <p>Exemple d'identité numérique :</p>
+                <p>Émis pour : SiteDeVenteSécurisé.com</p>
+                <p>Émis par : Autorité de Certification XYZ</p>
+                <p>Valide jusqu'au : 01/01/2027</p>
+            </div>
+        </section>
+
+        <section class="crypto-section tls-section">
+            <h2>🤝 Comment ça se connecte ? L'Échange TLS/HTTPS</h2>
+            <p>Quand vous allez sur un site sécurisé (son adresse commence par "https://"), il se passe un petit "dialogue secret" très rapide entre votre ordinateur et le site. C'est ce qu'on appelle l'échange TLS (ou HTTPS).</p>
+            
+            <div class="tls-analogy">
+                <div class="analogy-text">
+                    <p>1. Votre navigateur dit : "Bonjour ! Es-tu bien le vrai site ?"</p>
+                    <p>2. Le site répond : "Oui, voici ma carte d'identité (le Certificat) et ma clé publique pour chiffrer !"</p>
+                    <p>3. Votre navigateur vérifie la carte. Si tout est bon, les deux ordinateurs se mettent d'accord sur un "code secret temporaire" très solide pour parler en privé.</p>
+                    <p>4. Et voilà ! La connexion est sécurisée (le cadenas vert 🔒) et personne ne peut écouter ce que vous vous dites. C'est comme parler dans un bureau insonorisé.</p>
+                </div>
+                <div class="analogy-image">
+                    <img src="tls.jpg" alt="Schéma expliquant l'échange TLS/HTTPS entre un navigateur et un site sécurisé.">
+                </div>
+            </div>
+            <p>Ce dialogue assure que vous parlez au bon interlocuteur et que votre conversation reste privée.</p>
+        </section>
+<section class="crypto-section quantum-section">
+    <h2>⚛️ L'Ère Quantique et la Crypto de Demain</h2>
+    <p>Aujourd'hui, nos méthodes de cryptographie sont ultra-sécurisées, mais de futurs ordinateurs, appelés "ordinateurs quantiques", pourraient potentiellement casser ces protections très rapidement.</p>
+    
+    <div class="analogy-image">
+        <img src="quantique.jpg" alt="Schéma illustrant un ordinateur quantique futuriste.">
+    </div>
+
+    <h3>Les Mesures prises :</h3>
+    <ul>
+        <li>Les chercheurs travaillent déjà sur de nouvelles méthodes, la cryptographie post-quantique (CPQ), qui seraient résistantes à ces ordinateurs super-puissants.</li>
+        <li>Des organismes mondiaux (comme le NIST aux États-Unis) sont en train de sélectionner les meilleurs algorithmes (Lattice-based, par exemple) pour les intégrer dans nos systèmes dans les années à venir.</li>
+        <li>La stratégie actuelle est la transition hybride : utiliser à la fois nos anciennes méthodes (sécurité actuelle) et les nouvelles méthodes post-quantiques (sécurité future) en même temps, le temps de faire la transition complète.</li>
+    </ul>
+
+    <h3>Mon opinion :</h3>
+    <p class="my-opinion">
+        "En tant qu'utilisateur quotidien et observateur des technologies, je crois que le défi quantique est une fantastique preuve de l'évolution constante de la cybersécurité. L'idée que nous planifions notre sécurité pour les 15 ou 20 prochaines années est fascinante. La transition vers la CPQ sera sans doute coûteuse et complexe pour les entreprises, mais elle est absolument nécessaire pour protéger nos données à long terme. C'est rassurant de savoir que nous sommes déjà en train de développer les outils pour garantir la confidentialité de l'information de demain. Il est crucial que nous, le public, restions informés et conscients de ces avancées, car la sécurité est un effort collectif."
+    </p>
+</section>
+    </main>
+
+    <footer>
+        <p>La sécurité en ligne, c'est l'affaire de tous. Merci d'avoir appris la crypto !</p>
+    </footer>
+
+    <script src="scripts/script.js"></script>
+</body>
+</html>
